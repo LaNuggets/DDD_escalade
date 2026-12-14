@@ -1,12 +1,16 @@
 
 export default class InstructorName {
-    name : string;
+    public readonly name: string;
 
-    constructor(name: string) {
-        if (name != null) {
-            this.name = name;
-        } else {
-            throw console.error("InstructorName cant be null !");
+    public constructor(name: string) {
+        const normalizedName = typeof name === "string" ? name.trim() : "";
+        if (normalizedName.length === 0) {
+            throw new TypeError("InstructorName cannot be empty");
         }
+        this.name = normalizedName;
+    }
+
+    public equals(other: InstructorName): boolean {
+        return this.name === other.name;
     }
 }

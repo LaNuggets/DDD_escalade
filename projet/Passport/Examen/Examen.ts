@@ -1,16 +1,41 @@
-import MemberUuid from "../../Member/MemberUuid";
+import MemberUuid from "../../Member/Member/MemberUuid";
 import InstructorUuid from "../Instructor/InstructorUuid";
 import ExamenUuid from "./ExamenUuid";
 
 
 export default class Examen {
-    examenUuid : ExamenUuid;
-    instructorUuid : InstructorUuid;
-    memberId : MemberUuid;
+    private readonly _examenUuid: ExamenUuid;
+    private readonly _instructorUuid: InstructorUuid;
+    private readonly _memberUuid: MemberUuid;
 
-    constructor(examenUuid : ExamenUuid, instructorUuid : InstructorUuid, memberId : MemberUuid) {
-        this.examenUuid = examenUuid;
-        this.instructorUuid = instructorUuid;
-        this.memberId = memberId;
+    public constructor(examenUuid: ExamenUuid, instructorUuid: InstructorUuid, memberUuid: MemberUuid) {
+        if (!(examenUuid instanceof ExamenUuid)) {
+            throw new TypeError("An examen identifier is required");
+        }
+        if (!(instructorUuid instanceof InstructorUuid)) {
+            throw new TypeError("An instructor identifier is required");
+        }
+        if (!(memberUuid instanceof MemberUuid)) {
+            throw new TypeError("A member identifier is required");
+        }
+        this._examenUuid = examenUuid;
+        this._instructorUuid = instructorUuid;
+        this._memberUuid = memberUuid;
+    }
+
+    public examenUuid(): ExamenUuid {
+        return this._examenUuid;
+    }
+
+    public instructorUuid(): InstructorUuid {
+        return this._instructorUuid;
+    }
+
+    public memberUuid(): MemberUuid {
+        return this._memberUuid;
+    }
+
+    public equals(other: Examen): boolean {
+        return this._examenUuid.equals(other._examenUuid);
     }
 }

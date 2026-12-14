@@ -1,13 +1,20 @@
 
 
 export default class BookingUuid {
-    uuid : string;
+    public readonly uuid: string;
 
-    constructor(uuid: string) {
-        if (uuid != null) {
-            this.uuid = uuid;
-        } else {
-            throw console.error("BookingUuid can't be null !");
+    public constructor(uuid: string) {
+        if (typeof uuid !== "string" || uuid.trim().length === 0) {
+            throw new TypeError("BookingUuid cannot be empty");
         }
+        this.uuid = uuid;
+    }
+
+    public static generate(): BookingUuid {
+        return new BookingUuid(globalThis.crypto.randomUUID());
+    }
+
+    public equals(other: BookingUuid): boolean {
+        return this.uuid === other.uuid;
     }
 }

@@ -1,16 +1,48 @@
 import BookingUuid from "./BookingUuid";
-import MemberUuid from "../../Member/MemberUuid";
+import MemberUuid from "../../Member/Member/MemberUuid";
 
 export default class Booking {
-    bookingUuid : BookingUuid;
-    date : Date;
-    hour : number; // a number between 0 and 24
-    memberUuid : MemberUuid;
+    private readonly _bookingUuid: BookingUuid;
+    private readonly _date: Date;
+    private readonly _hour: number;
+    private readonly _memberUuid: MemberUuid;
 
-    constructor(bookingUuid : BookingUuid, date : Date, hour : number, memberUuid : MemberUuid) {
-        this.bookingUuid = bookingUuid;
-        this.date = date;
-        this.hour = hour;
-        this.memberUuid = memberUuid;
+    public constructor(bookingUuid: BookingUuid, date: Date, hour: number, memberUuid: MemberUuid) {
+        if (!(bookingUuid instanceof BookingUuid)) {
+            throw new TypeError("A booking identifier is required");
+        }
+        if (!(date instanceof Date) || Number.isNaN(date.getTime())) {
+            throw new TypeError("Booking date must be valid");
+        }
+        if (!Number.isInteger(hour) || hour < 0 || hour > 23) {
+            throw new RangeError("Booking hour must be an integer between 0 and 23");
+        }
+        if (!(memberUuid instanceof MemberUuid)) {
+            throw new TypeError("A member identifier is required");
+        }
+        this._bookingUuid = bookingUuid;
+        this._date = new Date(date.getTime());
+        this._hour = hour;
+        this._memberUuid = memberUuid;
+    }
+
+    public bookingUuid(): BookingUuid {
+        return this._bookingUuid;
+    }
+
+    public date(): Date {
+        return new Date(this._date.getTime());
+    }
+
+    public hour(): number {
+        return this._hour;
+    }
+
+    public memberUuid(): MemberUuid {
+        return this._memberUuid;
+    }
+
+    public equals(other: Booking): boolean {
+        return this._bookingUuid.equals(other._bookingUuid);
     }
 }
