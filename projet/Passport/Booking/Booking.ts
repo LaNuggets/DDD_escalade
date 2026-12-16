@@ -6,8 +6,17 @@ export default class Booking {
     private readonly _date: Date;
     private readonly _hour: number;
     private readonly _memberUuid: MemberUuid;
+    private readonly _reservationRequired: boolean;
+    private readonly _online: boolean;
 
-    public constructor(bookingUuid: BookingUuid, date: Date, hour: number, memberUuid: MemberUuid) {
+    public constructor(
+        bookingUuid: BookingUuid,
+        date: Date,
+        hour: number,
+        memberUuid: MemberUuid,
+        reservationRequired: boolean = false,
+        online: boolean = false,
+    ) {
         if (!(bookingUuid instanceof BookingUuid)) {
             throw new TypeError("A booking identifier is required");
         }
@@ -24,6 +33,8 @@ export default class Booking {
         this._date = new Date(date.getTime());
         this._hour = hour;
         this._memberUuid = memberUuid;
+        this._reservationRequired = reservationRequired;
+        this._online = online;
     }
 
     public bookingUuid(): BookingUuid {
@@ -40,6 +51,14 @@ export default class Booking {
 
     public memberUuid(): MemberUuid {
         return this._memberUuid;
+    }
+
+    public reservationRequired(): boolean {
+        return this._reservationRequired;
+    }
+
+    public isOnline(): boolean {
+        return this._online;
     }
 
     public equals(other: Booking): boolean {

@@ -7,6 +7,7 @@ export default class Examen {
     private readonly _examenUuid: ExamenUuid;
     private readonly _instructorUuid: InstructorUuid;
     private readonly _memberUuid: MemberUuid;
+    private passed = false;
 
     public constructor(examenUuid: ExamenUuid, instructorUuid: InstructorUuid, memberUuid: MemberUuid) {
         if (!(examenUuid instanceof ExamenUuid)) {
@@ -33,6 +34,14 @@ export default class Examen {
 
     public memberUuid(): MemberUuid {
         return this._memberUuid;
+    }
+
+    public pass(): void {
+        this.passed = true;
+    }
+
+    public isPassed(): boolean {
+        return this.passed;
     }
 
     public equals(other: Examen): boolean {
